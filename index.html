@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A romantic Valentine's Day message for Rimi, with polished animations and mobile-friendly design.">
+    <meta name="author" content="Akash">
+    <title>Happy Valentine's Day, Rimi! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ff6b9d 100%);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: pageLoad 1.2s ease-out;
+        }
+        .container {
+            max-width: 90%;
+            width: 100%;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #e91e63;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1.5s ease-out, glow 3s ease-in-out infinite alternate;
+        }
+        .message {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            animation: fadeInUp 2s ease-out 1s both;
+            position: relative;
+        }
+        .image-bg {
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+            animation: parallax 10s ease-in-out infinite;
+        }
+        .image-bg img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            max-height: 400px;
+            transition: transform 0.3s ease;
+        }
+        .image-bg img:hover {
+            transform: scale(1.02);
+        }
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 4px solid #ff4081;
+            border-top: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        .animated-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.9));
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: slideInLeft 1.5s ease-out 2s both, bgShift 10s ease-in-out infinite;
+            position: relative;
+        }
+        .animated-box p {
+            margin-bottom: 15px;
+            color: #333;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease-out both;
+            line-height: 1.6;
+        }
+        .animated-box p:nth-child(1) { animation-delay: 2.5s; }
+        .animated-box p:nth-child(2) { animation-delay: 2.7s; }
+        .animated-box p:nth-child(3) { animation-delay: 2.9s; }
+        .animated-box p:nth-child(4) { animation-delay: 3.1s; }
+        .animated-box p:last-child {
+            margin-bottom: 0;
+            font-weight: 700;
+            color: #e91e63;
+            animation: fadeInUp 1s ease-out 3.3s both, glow 4s ease-in-out infinite alternate;
+        }
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            animation: float 6s infinite linear;
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .heart:hover, .heart:active {
+            transform: scale(1.2);
+            animation: burst 0.5s ease-out;
+        }
+        .heart:nth-child(odd) {
+            color: #e91e63;
+        }
+        .heart:nth-child(3n) {
+            animation: floatAlt 8s infinite linear;
+        }
+        .heart:nth-child(5n) {
+            color: #ffeb3b; /* Add variety */
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes floatAlt {
+            0% { transform: translateY(100vh) rotate(180deg); opacity: 1; }
+            50% { opacity: 0.9; }
+            100% { transform: translateY(-100vh) rotate(540deg); opacity: 0; }
+        }
+        @keyframes burst {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes bgShift {
+            0%, 100% { background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.9)); }
+            25% { background: linear-gradient(135deg, rgba(255, 182, 193, 0.9), rgba(255, 255, 255, 0.95)); }
+            50% { background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.9)); }
+            75% { background: linear-gradient(135deg, rgba(255, 182, 193, 0.9), rgba(255, 255, 255, 0.95)); }
+        }
+        @keyframes parallax {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes glow {
+            0% { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+            100% { text-shadow: 0 2px 10px rgba(233, 30, 99, 0.6); }
+        }
+        @keyframes pageLoad {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        footer {
+            margin-top: 40px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: #666;
+            animation: fadeInUp 2.5s ease-out 3.5s both, glow 5s ease-in-out infinite alternate;
+        }
+        /* Mobile-specific enhancements */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .image-bg img {
+                max-height: 250px;
+            }
+            .animated-box {
+                padding: 15px;
+                border-radius: 0 0 10px 10px;
+            }
+            .heart {
+                font-size: 1.2rem;
+            }
+        }
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        button:focus, img:focus {
+            outline: 2px solid #ff4081;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+    <div class="container">
+        <h1>Happy Valentine's Day, My Dearest Rimi! 💖</h1>
+        <div class="message" role="main" aria-labelledby="message-title">
+            <span id="message-title" class="sr-only">Romantic Message for Rimi</span>
+            <div class="image-bg">
+                <div class="loading" id="loading"></div>
+                <img src="Rimi.jpg" alt="Rimi's Picture" loading="lazy" id="rimiImg">
+            </div>
+            <div class="animated-box">
+                <p>Rimi, from the moment I met you, my world has been filled with more color and joy than I ever imagined. You're my sunshine on cloudy days, my laughter in quiet moments, and the love that makes every day special.</p>
+                <p>On this Valentine's Day, I want you to know how much you mean to me. You're not just my girlfriend—you're my best friend, my confidant, and the one who makes my heart skip a beat every time I see you.</p>
+                <p>Here's to many more adventures together, endless cuddles, and a lifetime of love. I love you more than words can say. Will you be my Valentine forever?</p>
+                <p>With all my love,<br>Your Akash</p>
+            </div>
+        </div>
+        <footer>
+            Made with ❤️ just for you, Rimi.
+        </footer>
+    </div>
+
+    <script>
+        // Image loading and error handling
+        const img = document.getElementById('rimiImg');
+        const loading = document.getElementById('loading');
+        loading.style.display = 'block';
+        img.onload = () => loading.style.display = 'none';
+        img.onerror = () => {
+            loading.style.display = 'none';
+            img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDYwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjZmY5YTllIi8+Cjx0ZXh0IHg9IjMwMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMzMzMiPkltYWdlIG5vdCBmb3VuZDwvdGV4dD4KPC9zdmc+'; // Placeholder
+        };
+
+        // Generate floating hearts with varied sizes, speeds, colors, and shapes for eye-attracting effect
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = Math.random() > 0.5 ? '❤️' : Math.random() > 0.5 ? '💖' : '💕'; // More variety
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            // Enhanced click/tap interaction
+            heart.addEventListener('click', () => {
+                heart.style.animation = 'burst 0.5s ease-out';
+                setTimeout(() => heart.remove(), 500);
+            });
+            
+            setTimeout(() => {
+                if (heart.parentNode) heart.remove();
+            }, parseFloat(heart.style.animationDuration) * 1000);
+        }
+        
+        // Create hearts at intervals, optimized for performance
+        const interval = window.innerWidth < 768 ? 1200 : 700;
+        setInterval(createHeart, interval);
+        
+        // Initial burst of hearts on load
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 150);
+        }
+
+        // Enhanced mobile touch gestures
+        let startX, startY, tapCount = 0;
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            tapCount++;
+            setTimeout(() => tapCount = 0, 300); // Reset tap count
+        });
+        document.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            if (Math.abs(endX - startX) > 50 || Math.abs(endY - startY) > 50) {
+                for (let i = 0; i < 5; i++) createHeart(); // Swipe
+            } else if (tapCount === 2) {
+                for (let i = 0; i < 10; i++) createHeart(); // Double-tap burst
+            }
+        });
+
+        // Keyboard accessibility for hearts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ') { // Spacebar
+                e.preventDefault();
+                createHeart();
+            }
+        });
+    </script>
+</body>
+</html>
